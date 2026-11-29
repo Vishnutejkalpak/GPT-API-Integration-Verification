@@ -1,0 +1,229 @@
+[
+  {
+    "case_id": "T01",
+    "utc_timestamp": "2026-11-29T16:20:33.301299+00:00",
+    "http_status": 200,
+    "latency_ms": 68.9,
+    "response_category": "ok",
+    "response_keys": [
+      "mode",
+      "status"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T02",
+    "utc_timestamp": "2026-11-29T16:20:33.370431+00:00",
+    "http_status": 200,
+    "latency_ms": 14.16,
+    "response_category": "chat.completion",
+    "response_keys": [
+      "choices",
+      "id",
+      "model",
+      "object",
+      "usage"
+    ],
+    "model": "gpt-4o",
+    "assistant_role": "assistant",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 12,
+      "completion_tokens": 8,
+      "total_tokens": 20
+    },
+    "retry_after": null
+  },
+  {
+    "case_id": "T03",
+    "utc_timestamp": "2026-11-29T16:20:33.384751+00:00",
+    "http_status": 200,
+    "latency_ms": 2.11,
+    "response_category": "chat.completion",
+    "response_keys": [
+      "choices",
+      "id",
+      "model",
+      "object",
+      "usage"
+    ],
+    "model": "gpt-4o",
+    "assistant_role": "assistant",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 12,
+      "completion_tokens": 8,
+      "total_tokens": 20
+    },
+    "retry_after": null
+  },
+  {
+    "case_id": "T04",
+    "utc_timestamp": "2026-11-29T16:20:33.387032+00:00",
+    "http_status": 401,
+    "latency_ms": 2.17,
+    "response_category": "unauthorized",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T05",
+    "utc_timestamp": "2026-11-29T16:20:33.389338+00:00",
+    "http_status": 401,
+    "latency_ms": 27.38,
+    "response_category": "unauthorized",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T06",
+    "utc_timestamp": "2026-11-29T16:20:33.416891+00:00",
+    "http_status": 400,
+    "latency_ms": 14.8,
+    "response_category": "invalid_json",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T07",
+    "utc_timestamp": "2026-11-29T16:20:33.431837+00:00",
+    "http_status": 400,
+    "latency_ms": 15.23,
+    "response_category": "invalid_model",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T08",
+    "utc_timestamp": "2026-11-29T16:20:33.447196+00:00",
+    "http_status": 400,
+    "latency_ms": 2.23,
+    "response_category": "invalid_messages",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T09",
+    "utc_timestamp": "2026-11-29T16:20:33.449571+00:00",
+    "http_status": 400,
+    "latency_ms": 13.77,
+    "response_category": "invalid_messages",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T10",
+    "utc_timestamp": "2026-11-29T16:20:33.463589+00:00",
+    "http_status": 400,
+    "latency_ms": 2.59,
+    "response_category": "invalid_messages",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T11",
+    "utc_timestamp": "2026-11-29T16:20:33.466366+00:00",
+    "http_status": 400,
+    "latency_ms": 29.26,
+    "response_category": "invalid_temperature",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T12",
+    "utc_timestamp": "2026-11-29T16:20:33.495891+00:00",
+    "http_status": 429,
+    "latency_ms": 3.53,
+    "response_category": "rate_limit",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": "2"
+  },
+  {
+    "case_id": "T13",
+    "utc_timestamp": "2026-11-29T16:20:33.499648+00:00",
+    "http_status": 503,
+    "latency_ms": 3.09,
+    "response_category": "service_unavailable",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case_id": "T14",
+    "utc_timestamp": "2026-11-29T16:20:33.502872+00:00",
+    "http_status": 404,
+    "latency_ms": 22.36,
+    "response_category": "not_found",
+    "response_keys": [
+      "error"
+    ],
+    "model": null,
+    "assistant_role": null,
+    "finish_reason": null,
+    "usage": null,
+    "retry_after": null
+  }
+]

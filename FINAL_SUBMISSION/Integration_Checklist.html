@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<style>
+body { font-family: Arial; margin: 35px; color: #222; }
+h1 { color: #17365D; }
+p { color: #555; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #999; padding: 9px; text-align: left; }
+th { background: #17365D; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+</style>
+</head><body>
+<h1>GPT API Integration Checklist</h1><p>Assignment: SkillNexaHub | Test cases: 14</p>
+<table>
+<colgroup><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Check_ID</th><th>Requirement</th><th>Result</th><th>Evidence_Reference</th><th>Notes</th></tr>
+<tr><td>C01</td><td>Environment: Python version, token set without revealing value, local port</td><td>Pass</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>Python 3.15.2; Windows 11; port 8765. Gateway startup used a configured token; current shell token variable is not set.</td></tr>
+<tr><td>C02</td><td>Health endpoint: status and local fixture mode</td><td>Pass</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>T01 returned HTTP 200; source defines status ok and local_fixture mode.</td></tr>
+<tr><td>C03</td><td>Authentication: valid, missing and invalid tokens</td><td>Pass</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>Valid authentication succeeded; missing and incorrect tokens returned 401.</td></tr>
+<tr><td>C04</td><td>Request schema: model and message roles/content</td><td>Pass</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>Valid GPT-4o messages succeeded; invalid model and message requests returned 400.</td></tr>
+<tr><td>C05</td><td>Response schema: object, model, choices, assistant role, finish reason, usage</td><td>Pass</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>T02/T03 recorded GPT-4o, choices, assistant role, stop finish reason and usage.</td></tr>
+<tr><td>C06</td><td>Malformed JSON and missing/empty fields</td><td>Review</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>Malformed JSON and missing/empty messages returned expected 400; nested error fields are not in sanitized evidence.</td></tr>
+<tr><td>C07</td><td>Temperature validation and unknown route</td><td>Review</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>Invalid temperature and wrong route returned expected 400 and 404; nested error fields are not captured.</td></tr>
+<tr><td>C08</td><td>Rate limit: 429 and Retry-After</td><td>Review</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>Rate limit returned expected 429 and Retry-After 2; nested error fields are not captured.</td></tr>
+<tr><td>C09</td><td>Unavailable service: 503 and safe error structure</td><td>Review</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>Unavailable mode returned expected 503; nested error fields are not captured.</td></tr>
+<tr><td>C10</td><td>Privacy-safe evidence, latency, discrepancy reconciliation and core hash</td><td>Review</td><td>LOCAL_API/evidence.json; LOCAL_API/gateway.py</td><td>Sanitized evidence and latency available; hash matches. Error response evidence limitation remains.</td></tr>
+</table>
+<table>
+</table>
+</body></html>

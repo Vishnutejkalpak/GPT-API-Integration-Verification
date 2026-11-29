@@ -1,0 +1,246 @@
+[
+  {
+    "id": "T01",
+    "name": "Health",
+    "expected_status": 200,
+    "method": "GET",
+    "path": "/health",
+    "auth": "none",
+    "content_type": "application/json",
+    "mode": "",
+    "body": null
+  },
+  {
+    "id": "T02",
+    "name": "Valid request",
+    "expected_status": 200,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Summarize the benefits of appointment reminders for clinic operations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "T03",
+    "name": "System and user messages",
+    "expected_status": 200,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use concise language."
+        },
+        {
+          "role": "user",
+          "content": "Explain appointment scheduling."
+        }
+      ]
+    }
+  },
+  {
+    "id": "T04",
+    "name": "Missing token",
+    "expected_status": 401,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "none",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Summarize the benefits of appointment reminders for clinic operations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "T05",
+    "name": "Incorrect token",
+    "expected_status": 401,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "invalid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Summarize the benefits of appointment reminders for clinic operations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "T06",
+    "name": "Malformed JSON",
+    "expected_status": 400,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": "{\"model\":"
+  },
+  {
+    "id": "T07",
+    "name": "Invalid model",
+    "expected_status": 400,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "unknown",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Summarize the benefits of appointment reminders for clinic operations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "T08",
+    "name": "Missing messages",
+    "expected_status": 400,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "gpt-4o"
+    }
+  },
+  {
+    "id": "T09",
+    "name": "Empty messages",
+    "expected_status": 400,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "gpt-4o",
+      "messages": []
+    }
+  },
+  {
+    "id": "T10",
+    "name": "Invalid role",
+    "expected_status": 400,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "other",
+          "content": "test"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T11",
+    "name": "Invalid temperature",
+    "expected_status": 400,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Summarize the benefits of appointment reminders for clinic operations."
+        }
+      ],
+      "temperature": 3
+    }
+  },
+  {
+    "id": "T12",
+    "name": "Rate limit",
+    "expected_status": 429,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "rate_limit",
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Summarize the benefits of appointment reminders for clinic operations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "T13",
+    "name": "Service unavailable",
+    "expected_status": 503,
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "unavailable",
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Summarize the benefits of appointment reminders for clinic operations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "T14",
+    "name": "Wrong route",
+    "expected_status": 404,
+    "method": "POST",
+    "path": "/v1/unknown",
+    "auth": "valid",
+    "content_type": "application/json",
+    "mode": "",
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Summarize the benefits of appointment reminders for clinic operations."
+        }
+      ]
+    }
+  }
+]

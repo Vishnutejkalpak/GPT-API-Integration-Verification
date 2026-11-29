@@ -1,0 +1,2 @@
+﻿"Discrepancy_ID","Affected_Check_or_Case","Observed","Expected","Impact","Recommended_Action","Evidence_Reference"
+"D01","C06-C09; T04-T14","Sanitized evidence records top-level error key but not nested error.code and error.message.","Runtime evidence should independently verify nested error.code and error.message.","Evidence completeness limitation; no confirmed API defect.","Capture sanitized nested error code and message in future evidence. Do not modify gateway.py.","LOCAL_API/evidence.json; LOCAL_API/gateway.py"
